@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FutureCars – Premium Fleet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b0f14;           /* page background */
+      --card: #0f141b;         /* card background */
+      --muted: #10161f;        /* muted blocks */
+      --line: #1b2330;         /* separators */
+      --text: #c8d3e0;         /* body text */
+      --sub: #8fa6c2;          /* secondary text */
+      --title: #eaf2ff;        /* headings */
+      --primary: #15d0ff;      /* cyan */
+      --primary-2: #7c4dff;    /* violet */
+      --accent: #21ffa2;       /* green accent */
+      --danger: #ff4d6d;       /* red */
+      --warning: #ffb703;      /* amber */
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{width:min(1220px,92vw);margin-inline:auto}
+    .grid{display:grid;gap:22px}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;border:1px solid transparent;background:linear-gradient(90deg,var(--primary),var(--primary-2));color:#001018;font-weight:700;letter-spacing:.3px;box-shadow:0 4px 18px rgba(21,208,255,.25);transition:transform .15s ease, box-shadow .2s ease, filter .2s ease}
+    .btn:hover{transform:translateY(-1px);filter:saturate(1.05);box-shadow:0 8px 24px rgba(21,208,255,.35)}
+    .btn.secondary{background:transparent;color:var(--title);border-color:#1f2a3a}
+    .chip{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;background:#0e1521;border:1px solid #1e2a3c;color:#a6c3e0;font-size:12px}
+    .pill{padding:4px 10px;border-radius:999px;background:#0e1521;border:1px solid #1e2a3c;color:#7fbfff;font-size:11px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .section{padding:56px 0}
+    h1,h2,h3{margin:0 0 12px;color:var(--title)}
+    h1{font-family:Orbitron,Inter,sans-serif;font-weight:800;letter-spacing:.6px;font-size:clamp(36px,4.4vw,64px);line-height:1.05}
+    .muted{color:var(--sub)}
+    .spaced{letter-spacing:.4px}
+    .badge{font-size:11px;padding:4px 8px;border-radius:999px;border:1px solid #1c2534;background:#0b121c;color:#89a3c4}
+
+    /* ======= NAV ======= */
+    header{position:sticky;top:0;z-index:50;background:linear-gradient(180deg,rgba(5,10,16,.9),rgba(5,10,16,.75) 60%,rgba(5,10,16,0));backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid rgba(255,255,255,.04)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:900;color:#e9f6ff}
+    .logo i{width:28px;height:28px;border-radius:8px;background:conic-gradient(from 40deg at 50% 50%, var(--primary), var(--primary-2), var(--primary));box-shadow:0 0 0 2px #0b131d}
+    nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0}
+    nav a {
+  padding: 8px 12px;
+  border-radius: 10px;
+  color: #b9cbe0;
+  font-weight: 600;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+nav a:hover {
+  color: #1fdbf3;
+  text-shadow:
+    0 0 15px #1fdbf3,
+    0 0 30px #1fdbf3,
+    0 0 60px #1fdbf3,
+    0 0 120px #1fdbf3;
+  background: none;
+}
+    .nav-cta{display:flex;gap:10px}
+    .hamburger{display:none;border:1px solid #1b2433;background:#0f1622;border-radius:10px;padding:8px}
+    .hamburger span{display:block;width:20px;height:2px;background:#b9cbe0;margin:4px 2px;border-radius:2px}
+
+    @media (max-width:960px){
+      nav ul{display:none}
+      .hamburger{display:inline-flex}
+      #mobileMenu{display:none;position:fixed;inset:64px 16px auto 16px;background:#0c121c;border:1px solid #1a2536;border-radius:14px;padding:14px;box-shadow:var(--shadow)}
+      #mobileMenu a{display:block;padding:12px;border-radius:8px}
+      #mobileMenu a:hover{background:#121a27}
+    }
+
+    /* ======= HERO ======= */
+    .hero{position:relative;overflow:hidden}
+    .hero-wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:center;padding:28px 0 40px}
+    .hero::before{content:"";position:absolute;inset:-6px;z-index:-1;background:radial-gradient(1500px 700px at 70% 0%, rgba(124,77,255,.18) 0, rgba(124,77,255,0) 60%), radial-gradient(1200px 600px at -10% 20%, rgba(21,208,255,.22) 0, rgba(21,208,255,0) 50%), linear-gradient(180deg,#060a10,#0b0f14 40%)}
+    .hero .media{position:relative;border-radius:18px;overflow:hidden;background:#0a0f16;border:1px solid #162234;min-height:320px}
+    /* If you have the provided screenshot locally, you can set it as the hero bg image: */
+    /* .hero .media{background:url('neo-auto-nexus.lovable.app_.png') center/cover no-repeat;} */
+    .glass{position:absolute;inset:0;background:radial-gradient(1000px 300px at 60% 0%, rgba(21,208,255,.25), transparent 60%), radial-gradient(1000px 300px at 20% 0%, rgba(124,77,255,.25), transparent 60%);mix-blend:screen;pointer-events:none}
+    .kpis{display:flex;gap:22px;flex-wrap:wrap;margin-top:18px}
+    .kpi{flex:1 1 130px;background:var(--muted);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+    .kpi .n{font:800 22px/1 Orbitron,Inter,sans-serif;color:#eaffff}
+    .kpi .l{font-size:12px;color:#98b0c9;margin-top:6px}
+
+    @media (max-width:960px){
+      .hero-wrap{grid-template-columns:1fr}
+    }
+
+    /* ======= SECTION HEAD ======= */
+    .section-head{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:18px}
+    .section-title{display:flex;align-items:baseline;gap:10px}
+    .section-title h2{font:800 clamp(18px,3vw,28px)/1 Orbitron,Inter,sans-serif}
+    .section-title .sub{color:#8fb7ff;font-weight:700}
+
+    /* ======= FLEET ======= */
+    .fleet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .car{position:relative;overflow:hidden}
+    .car .thumb{aspect-ratio:16/10;background:#0a0f16 url('https://images.unsplash.com/photo-1549924231-f129b911e442?q=80&w=1600&auto=format&fit=crop') center/cover;border-bottom:1px solid var(--line)}
+    .car .body{padding:14px}
+    .car .meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0}
+    .price{display:flex;align-items:center;gap:10px}
+    .price .amt{font-weight:900;color:#eaffff}
+    .cta-row{display:flex;gap:10px;margin-top:12px}
+    .flag{position:absolute;top:10px;left:10px}
+    .flag .pill{background:#101b2c;color:#93c9ff;border-color:#20304a}
+    .flag .hot{background:#251222;border-color:#3e1a2e;color:#ffa3b3}
+
+    @media (max-width:1024px){
+      .fleet-grid{grid-template-columns:repeat(2,1fr)}
+    } 
+    @media (max-width:640px){
+      .fleet-grid{grid-template-columns:1fr}
+    }
+
+    /* ======= GALLERY ======= */
+    .gallery-controls{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 18px}
+    .gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .shot{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0b121a}
+    .shot::after{content:"";display:block;aspect-ratio:1/1}
+    .shot .tag{position:absolute;top:8px;left:8px}
+    .shot .overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(0,0,0,.35));opacity:0;transition:opacity .2s}
+    .shot:hover .overlay{opacity:1}
+    @media (max-width:1024px){.gallery-grid{grid-template-columns:repeat(3,1fr)}}
+    @media (max-width:760px){.gallery-grid{grid-template-columns:repeat(2,1fr)}}
+
+    /* ======= REVIEWS ======= */
+    .reviews{display:grid;grid-template-columns:1.45fr .55fr;gap:18px}
+    .review-card{position:relative;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+    .review-head{display:flex;align-items:center;justify-content:space-between}
+    .stars{display:inline-flex;gap:2px}
+    .star{width:18px;height:18px;display:inline-block;mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="%23000" d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>') center/contain no-repeat;background:#22334a}
+    .star.filled{background:linear-gradient(90deg,#ffd166,#ffe08a)}
+    .review-body{color:#b7c7da;line-height:1.55;margin-top:8px}
+    .review-footer{display:flex;align-items:center;gap:14px;margin-top:10px;font-size:12px;color:#7f95ae}
+    .write-review .field{display:grid;gap:6px;margin-bottom:10px}
+    .input, textarea{background:#0c131d;border:1px solid #1e2a35;border-radius:12px;padding:10px 12px;color:#cfe2ff;outline:none}
+    textarea{min-height:110px;resize:vertical}
+
+    @media (max-width:1024px){
+      .reviews{grid-template-columns:1fr}
+    }
+
+    /* ======= CONTACT ======= */
+    .contact-grid{display:grid;grid-template-columns: .6fr 1.4fr;gap:18px}
+    .info-cards{display:grid;gap:12px}
+    .info-card{padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--muted)}
+    .contact-form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .contact-form .row + .row{margin-top:12px}
+    .contact-form .actions{display:flex;align-items:center;gap:10px;margin-top:12px}
+    @media (max-width:1000px){
+      .contact-grid{grid-template-columns:1fr}
+      .contact-form .row{grid-template-columns:1fr}
+    }
+
+    /* ======= FAQ ======= */
+    .faq{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .qa{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+    .qa button{width:100%;text-align:left;background:transparent;border:0;padding:16px;font-weight:700;color:#e8f3ff;cursor:pointer}
+    .qa p{margin:0;padding:0 16px 16px;color:#a6bad4;display:none}
+    @media (max-width:900px){.faq{grid-template-columns:1fr}}
+
+    /* ======= FOOTER ======= */
+    footer{border-top:1px solid var(--line);margin-top:56px;padding:28px 0 40px}
+    .footer-grid{display:grid;grid-template-columns:1.2fr .8fr .8fr .8fr;gap:18px}
+    .foot-col h4{margin:0 0 10px;color:#e7f1ff}
+    .foot-col a{display:block;padding:6px 0;color:#a8bfd8}
+    .subscribe{display:flex;gap:8px;margin-top:8px}
+    .subscribe input{flex:1}
+    @media (max-width:980px){.footer-grid{grid-template-columns:1fr 1fr}.foot-col:nth-child(1){grid-column:1/-1}}
+    @media (max-width:560px){.footer-grid{grid-template-columns:1fr}}
+
+    /* Utilities */
+    .row-between{display:flex;align-items:center;justify-content:space-between}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .divider{height:1px;background:var(--line);margin:12px 0}
+    .tiny{font-size:12px;color:#8aa2be}
+    .right{margin-left:auto}
+    .center{text-align:center}
+
+
+
+
+
+
+
+    .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Base logo styles */
+.logo i {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: conic-gradient(from 40deg at 50% 50%, var(--primary), var(--primary-2), var(--primary));
+  box-shadow: 0 0 0 2px #0b131d;
+  transition: box-shadow 0.3s ease;
+}
+
+/* Base text styles */
+.logo-text span {
+  font-weight: 900;
+  font-size: 20px;
+  color: #e9f6ff;
+  font-family: Orbitron, Inter, sans-serif;
+  display: inline-block;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+/* 🔹 Logo hover: bounce + purple neon glow */
+.logo:hover i {
+  animation: bounce 1.2s ease-in-out infinite, pulseGlow 1.5s ease-in-out infinite;
+  box-shadow: 0 10px 80px rgba(150, 0, 255, 1), 0 0 60px rgba(150, 0, 255, 0.8);
+}
+
+
+
+
+
+/* 🔹 Text hover: bounce + purple neon glow */
+.logo-text span:hover { 
+  color: #1fdbf3;
+  animation: hinge 2s ease-in-out forwards;
+  text-shadow: 
+    0 0 15px #1fdbf3,
+    0 0 30px #1fdbf3,
+    0 0 60px #1fdbf3,
+    0 0 120px #1fdbf3;
+  transform-origin: top left; /* hinge pivot point */
+}
+
+@keyframes hinge {
+  0% {
+    transform: rotate(0);
+    opacity: 1;
+  }
+  20%, 60% {
+    transform: rotate(80deg);
+    opacity: 1;
+  }
+  40% {
+    transform: rotate(60deg);
+    opacity: 1;
+  }
+  80% {
+    transform: rotate(60deg) translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(700px);
+    opacity: 0;
+  }
+}
+
+
+
+
+
+/* 🎯 Bounce animation (slower, infinite) */
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  30%      { transform: translateY(-6px); }
+  50%      { transform: translateY(3px); }
+  70%      { transform: translateY(-3px); }
+}
+
+/* 🌟 Neon pulse for logo hover */
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 10px 80px rgba(150, 0, 255, 1), 0 0 60px rgba(150, 0, 255, 0.8); }
+  50%       { box-shadow: 0 14px 100px rgba(150, 0, 255, 1), 0 0 80px rgba(150, 0, 255, 1); }
+}
+
+
+
+
+
+
+  </style>
+</head>
+<body>
+  <!-- ======= NAVBAR ======= -->
+  <header id="top">
+    <div class="container nav">
+
+
+
+      <div class="brand">
+  <a href="https://carvisualizer.plus360degrees.com/threejs/" class="logo">
+    <i aria-hidden="true"></i>
+  </a>
+  <a href="#" class="logo-text">
+    <span>FutureCars</span>
+  </a>
+</div>
+
+
+
+
+      <nav aria-label="Primary">
+        <ul>
+          <li><a class="active" href="#fleet">Fleet</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn secondary" href="/index.html">Sign In</a>
+        <a class="btn" href="#contact">Get a Quote</a>
+        <button class="hamburger" id="hamburger" aria-label="Open Menu"></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======= HERO ======= -->
+  <section class="hero">
+    <div class="container hero-wrap">
+      <div>
+        <div class="chip">⚡ 2025 Collection • EV & Hybrid</div>
+        <h1 class="spaced">Future<br/>Mobility</h1>
+        <p class="muted" style="max-width:560px">Experience the pinnacle of automotive excellence. Buy or rent luxury vehicles with cutting‑edge technology and remarkable performance.</p>
+        <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn" href="#fleet">Explore Collection</a>
+          <a class="btn secondary" href="#contact">Premium Service</a>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><div class="n" data-count="500+">0</div><div class="l">vehicles</div></div>
+          <div class="kpi"><div class="n" data-count="24/7">0</div><div class="l">support</div></div>
+          <div class="kpi"><div class="n" data-count="98%">0</div><div class="l">satisfaction</div></div>
+        </div>
+      </div>
+      <div class="media">
+        <div class="glass"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= FLEET ======= -->
+  <section id="fleet" class="section container">
+    <div class="section-head">
+      <div class="section-title"><span class="sub">Premium</span><h2>Fleet</h2></div>
+      <div class="row-between" style="gap:8px">
+        <span class="badge">Sort: Popular</span>
+        <div class="right">
+          <button class="btn secondary" id="filterAll">All</button>
+          <button class="btn secondary" data-filter="ev">EV</button>
+          <button class="btn secondary" data-filter="suv">SUV</button>
+          <button class="btn secondary" data-filter="sedan">Sedan</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="fleet-grid" id="fleetGrid">
+      <!-- Card 1 -->
+      <article class="card car" data-type="suv">
+        <div class="flag"><span class="pill">New</span></div>
+        <div class="thumb"></div>
+        <div class="body">
+          <div class="row-between">
+            <h3>Tesla Model Y Dual</h3>
+            <span class="pill">2025</span>
+          </div>
+          <div class="meta">
+            <span class="badge">AWD</span>
+            <span class="badge">530km</span>
+            <span class="badge">0‑100: 3.7s</span>
+          </div>
+          <div class="row-between">
+            <div class="price"><span class="amt">$129,000</span><span class="tiny">or $1,799/mo</span></div>
+            <div class="cta-row"><a class="btn secondary" href="#">Details</a><a class="btn" href="#">Reserve</a></div>
+          </div>
+        </div>
+      </article>
+      <!-- Card 2 -->
+      <article class="card car" data-type="ev">
+        <div class="flag"><span class="pill hot">Hot</span></div>
+        <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1511919884226-fd3cad34687c?q=80&w=1600&auto=format&fit=crop')"></div>
+        <div class="body">
+          <div class="row-between">
+            <h3>Lamborghini Huracán</h3>
+            <span class="pill">2024</span>
+          </div>
+          <div class="meta">
+            <span class="badge">V10</span>
+            <span class="badge">631 HP</span>
+            <span class="badge">RWD</span>
+          </div>
+          <div class="row-between">
+            <div class="price"><span class="amt">$356,900</span><span class="tiny">or $4,599/mo</span></div>
+            <div class="cta-row"><a class="btn secondary" href="#">Details</a><a class="btn" href="#">Reserve</a></div>
+          </div>
+        </div>
+      </article>
+      <!-- Card 3 -->
+      <article class="card car" data-type="sedan">
+        <div class="flag"><span class="pill">New</span></div>
+        <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1619767886558-efdc259cde1a?q=80&w=1600&auto=format&fit=crop')"></div>
+        <div class="body">
+          <div class="row-between">
+            <h3>BMW 3 Series</h3>
+            <span class="pill">2025</span>
+          </div>
+          <div class="meta">
+            <span class="badge">Turbo</span>
+            <span class="badge">RWD</span>
+            <span class="badge">8AT</span>
+          </div>
+          <div class="row-between">
+            <div class="price"><span class="amt">$48,900</span><span class="tiny">or $699/mo</span></div>
+            <div class="cta-row"><a class="btn secondary" href="#">Details</a><a class="btn" href="#">Reserve</a></div>
+          </div>
+        </div>
+      </article>
+      <!-- Card 4 -->
+      <article class="card car" data-type="sedan">
+        <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1511919884226-fd3cad34687c?q=80&w=1600&auto=format&fit=crop')"></div>
+        <div class="body">
+          <div class="row-between">
+            <h3>Audi A4</h3>
+            <span class="pill">2023</span>
+          </div>
+          <div class="meta"><span class="badge">Quattro</span><span class="badge">Turbo</span><span class="badge">8AT</span></div>
+          <div class="row-between">
+            <div class="price"><span class="amt">$39,200</span><span class="tiny">or $549/mo</span></div>
+            <div class="cta-row"><a class="btn secondary" href="#">Details</a><a class="btn" href="#">Reserve</a></div>
+          </div>
+        </div>
+      </article>
+      <!-- Card 5 -->
+      <article class="card car" data-type="ev">
+        <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1606660951803-5b2f1147569d?q=80&w=1600&auto=format&fit=crop')"></div>
+        <div class="body">
+          <div class="row-between">
+            <h3>Mercedes EQS</h3>
+            <span class="pill">2025</span>
+          </div>
+          <div class="meta"><span class="badge">580km</span><span class="badge">AWD</span><span class="badge">MBUX</span></div>
+          <div class="row-between">
+            <div class="price"><span class="amt">$75,900</span><span class="tiny">or $1,049/mo</span></div>
+            <div class="cta-row"><a class="btn secondary" href="#">Details</a><a class="btn" href="#">Reserve</a></div>
+          </div>
+        </div>
+      </article>
+      <!-- Card 6 -->
+      <article class="card car" data-type="suv">
+        <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1600&auto=format&fit=crop')"></div>
+        <div class="body">
+          <div class="row-between">
+            <h3>Range Rover Sport</h3>
+            <span class="pill">2024</span>
+          </div>
+          <div class="meta"><span class="badge">4x4</span><span class="badge">V8</span><span class="badge">Panoramic</span></div>
+          <div class="row-between">
+            <div class="price"><span class="amt">$92,400</span><span class="tiny">or $1,299/mo</span></div>
+            <div class="cta-row"><a class="btn secondary" href="#">Details</a><a class="btn" href="#">Reserve</a></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ======= GALLERY ======= -->
+  <section id="gallery" class="section container">
+    <div class="section-head">
+      <div class="section-title"><span class="sub">Photo</span><h2>Gallery</h2></div>
+      <a class="btn secondary" href="https://carvisualizer.plus360degrees.com/threejs/">See Your Future Car</a>
+    </div>
+    <div class="gallery-controls">
+      <button class="pill" data-gal="all">All</button>
+      <button class="pill" data-gal="track">Track</button>
+      <button class="pill" data-gal="city">City</button>
+      <button class="pill" data-gal="interior">Interior</button>
+      <button class="pill" data-gal="nature">Nature</button>
+    </div>
+    <div class="gallery-grid" id="galleryGrid">
+      <div class="shot" data-g="track"><span class="tag pill">Pro</span><div class="overlay"></div></div>
+      <div class="shot" data-g="city"><span class="tag pill">City</span><div class="overlay"></div></div>
+      <div class="shot" data-g="interior"><span class="tag pill">Lux</span><div class="overlay"></div></div>
+      <div class="shot" data-g="nature"><span class="tag pill">Sunset</span><div class="overlay"></div></div>
+      <div class="shot" data-g="track"><span class="tag pill">Race</span><div class="overlay"></div></div>
+      <div class="shot" data-g="city"><span class="tag pill">Night</span><div class="overlay"></div></div>
+      <div class="shot" data-g="interior"><span class="tag pill">Ambient</span><div class="overlay"></div></div>
+      <div class="shot" data-g="nature"><span class="tag pill">Road</span><div class="overlay"></div></div>
+    </div>
+    <div class="center" style="margin-top:12px"><a class="btn secondary" href="#">Load More</a></div>
+  </section>
+
+  <!-- ======= REVIEWS ======= -->
+  <section id="reviews" class="section container">
+    <div class="section-head">
+      <div class="section-title"><span class="sub">Customer</span><h2>Reviews</h2></div>
+      <div class="badge">4.8 average • 960+ ratings</div>
+    </div>
+    <div class="reviews">
+      <div class="grid">
+        <!-- Review item template repeated -->
+        <article class="review-card">
+          <div class="review-head">
+            <div>
+              <strong>Alec Romano</strong>
+              <div class="tiny">2 days ago • Verified</div>
+            </div>
+            <div class="stars" aria-label="5 star rating">
+              <i class="star filled"></i><i class="star filled"></i><i class="star filled"></i><i class="star filled"></i><i class="star filled"></i>
+            </div>
+          </div>
+          <p class="review-body">Picked up a Model Y for a weeklong road trip. The whole process was smooth, staff were helpful, and the car was immaculate. Charging stops were easy. Highly recommend!</p>
+          <div class="review-footer"><span>👍 82</span><span>💬 14</span><span class="right">Report</span></div>
+        </article>
+        <article class="review-card">
+          <div class="review-head">
+            <div>
+              <strong>Neha Sethi</strong>
+              <div class="tiny">1 week ago • Verified</div>
+            </div>
+            <div class="stars"><i class="star filled"></i><i class="star filled"></i><i class="star filled"></i><i class="star filled"></i><i class="star"></i></div>
+          </div>
+          <p class="review-body">Loved the design options and quick paperwork. They even helped me compare financing. Will be back for an upgrade soon!</p>
+          <div class="review-footer"><span>👍 36</span><span>💬 3</span><span class="right">Report</span></div>
+        </article>
+        <article class="review-card">
+          <div class="review-head">
+            <div>
+              <strong>Omar Kaur</strong>
+              <div class="tiny">3 weeks ago • Verified</div>
+            </div>
+            <div class="stars"><i class="star filled"></i><i class="star filled"></i><i class="star filled"></i><i class="star filled"></i><i class="star"></i></div>
+          </div>
+          <p class="review-body">Great overall experience. The car felt brand new, check‑in/checkout took minutes, and assistance on WhatsApp was responsive.</p>
+          <div class="review-footer"><span>👍 22</span><span>💬 1</span><span class="right">Report</span></div>
+        </article>
+        <article class="review-card">
+          <div class="review-head">
+            <div>
+              <strong>Erson Silva</strong>
+              <div class="tiny">1 month ago • Verified</div>
+            </div>
+            <div class="stars"><i class="star filled"></i><i class="star filled"></i><i class="star filled"></i><i class="star filled"></i><i class="star filled"></i></div>
+          </div>
+          <p class="review-body">The photo gallery sold me on the spec I wanted. Reservation was instant and check‑out was contactless. A seamless experience.</p>
+          <div class="review-footer"><span>👍 51</span><span>💬 6</span><span class="right">Report</span></div>
+        </article>
+      </div>
+
+      <aside class="card write-review">
+        <form id="reviewForm" style="padding:14px">
+          <h3 class="spaced" style="font-family:Orbitron,Inter,sans-serif">Write a Review</h3>
+          <div class="field">
+            <label class="tiny">Stars</label>
+            <div class="stars" id="formStars">
+              <i class="star" data-s="1"></i><i class="star" data-s="2"></i><i class="star" data-s="3"></i><i class="star" data-s="4"></i><i class="star" data-s="5"></i>
+            </div>
+            <input type="hidden" name="rating" id="rating" value="0" />
+          </div>
+          <div class="field"><label class="tiny">Your Name</label><input class="input" name="name" required/></div>
+          <div class="field"><label class="tiny">Your Review</label><textarea name="review" required placeholder="Share your experience…"></textarea></div>
+          <div class="actions">
+            <button class="btn" type="submit">Submit Review</button>
+            <span class="tiny">It may take up to a minute to appear.</span>
+          </div>
+          <div id="reviewMsg" class="tiny" style="margin-top:8px"></div>
+        </form>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ======= CONTACT ======= -->
+  <section id="contact" class="section container">
+    <div class="section-head">
+      <div class="section-title"><span class="sub">Contact</span><h2>Us</h2></div>
+      <div class="tiny">Get in touch for test drives, quotes & rentals.</div>
+    </div>
+
+    <div class="contact-grid">
+      <div class="info-cards">
+        <div class="info-card">
+          <strong>Phone Support</strong>
+          <div class="tiny">+1 (555) 987‑1234</div>
+        </div>
+        <div class="info-card">
+          <strong>Email</strong>
+          <div class="tiny">support@futurecars.dev</div>
+        </div>
+        <div class="info-card">
+          <strong>Showroom</strong>
+          <div class="tiny">221B Aurora Ave, Neo City</div>
+        </div>
+        <div class="info-card">
+          <strong>Service Hours</strong>
+          <div class="tiny">Mon‑Sat 9:00–20:00 • Sun 10:00–17:00</div>
+        </div>
+      </div>
+
+      <form class="card contact-form" id="contactForm" style="padding:14px">
+        <div class="row">
+          <div>
+            <label class="tiny" for="fullname">Full Name</label>
+            <input class="input" id="fullname" name="fullname" required>
+          </div>
+          <div>
+            <label class="tiny" for="email">Email Address</label>
+            <input class="input" id="email" type="email" name="email" required>
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label class="tiny" for="phone">Phone</label>
+            <input class="input" id="phone" name="phone" placeholder="+91 98XXXXXX" required>
+          </div>
+          <div>
+            <label class="tiny" for="subject">Subject</label>
+            <input class="input" id="subject" name="subject" placeholder="Test Drive / Quote / Rental" required>
+          </div>
+        </div>
+        <div class="row">
+          <div style="grid-column:1/-1">
+            <label class="tiny" for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell us what you need…" required></textarea>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn" type="submit">Send Message</button>
+          <label class="tiny"><input type="checkbox" required> I agree to the privacy policy</label>
+        </div>
+        <div id="contactMsg" class="tiny" style="margin-top:8px"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ======= FAQ ======= -->
+  <section id="faq" class="section container">
+    <div class="section-head">
+      <div class="section-title"><span class="sub">Frequently Asked</span><h2>Questions</h2></div>
+    </div>
+    <div class="faq">
+      <div class="qa">
+        <button type="button">How do I reserve a car online?</button>
+        <p>Choose a vehicle in the Premium Fleet section and click <em>Reserve</em>. You can select pickup dates and complete the booking with secure payment. A confirmation email will follow immediately.</p>
+      </div>
+      <div class="qa">
+        <button type="button">What documents are required?</button>
+        <p>For rentals: a valid driver’s license, ID/passport, and a credit card. For purchases: government ID, proof of address, and income documents for financing.</p>
+      </div>
+      <div class="qa">
+        <button type="button">Do you offer doorstep delivery?</button>
+        <p>Yes. We provide contactless delivery and pick‑up in select cities with real‑time tracking and ID verification.</p>
+      </div>
+      <div class="qa">
+        <button type="button">Is service & maintenance included?</button>
+        <p>All rentals include roadside assistance. Purchased vehicles include manufacturer warranty plus optional service packages.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= FOOTER ======= -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="foot-col">
+        <div class="logo" style="margin-bottom:8px"><i></i><span>FutureCars</span></div>
+        <p class="tiny">Curated luxury & performance vehicles. Designed for the future of mobility with transparency, convenience, and joy.</p>
+        <div class="divider"></div>
+        <div class="tiny">© <span id="year"></span> FutureCars. All rights reserved.</div>
+      </div>
+      <div class="foot-col">
+        <h4>Services</h4>
+        <a href="#fleet">Buy</a>
+        <a href="#fleet">Rent</a>
+        <a href="#contact">Financing</a>
+        <a href="#contact">Insurance</a>
+      </div>
+      <div class="foot-col">
+        <h4>Support</h4>
+        <a href="#faq">FAQs</a>
+        <a href="#">Help Center</a>
+        <a href="#">Warranty</a>
+        <a href="#">Roadside</a>
+      </div>
+      <div class="foot-col">
+        <h4>Stay Updated</h4>
+        <div class="subscribe">
+          <input class="input" type="email" id="newsletter" placeholder="Email address">
+          <button class="btn" id="subscribeBtn" type="button">Subscribe</button>
+        </div>
+        <div id="subMsg" class="tiny" style="margin-top:6px"></div>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#top" id="backToTop" class="btn" style="position:fixed;right:22px;bottom:22px;opacity:0;pointer-events:none;transition:opacity .2s">↑ Top</a>
+
+  <script>
+    // ======= Sticky nav active links on scroll =======
+    const sections = ["fleet","gallery","reviews","contact","faq"]; 
+    const links = Array.from(document.querySelectorAll('nav a'));
+    const mobile = document.getElementById('mobileMenu');
+    document.getElementById('hamburger').addEventListener('click',()=>{
+      mobile.style.display = mobile.style.display === 'block' ? 'none' : 'block';
+    });
+    window.addEventListener('scroll',()=>{
+      const pos = window.scrollY + 100;
+      for(const id of sections){
+        const el = document.getElementById(id);
+        if(el && pos >= el.offsetTop && pos < el.offsetTop + el.offsetHeight){
+          links.forEach(a=>a.classList.remove('active'));
+          const active = document.querySelector(`nav a[href="#${id}"]`);
+          if(active) active.classList.add('active');
+        }
+      }
+      // Back to top visibility
+      const toTop = document.getElementById('backToTop');
+      const show = window.scrollY > 600;
+      toTop.style.opacity = show ? 1 : 0;
+      toTop.style.pointerEvents = show ? 'auto' : 'none';
+    });
+
+    // ======= Hero KPIs count-up (lightweight parsing for 500+, 24/7, 98%) =======
+    const kpiEls = document.querySelectorAll('.kpi .n');
+    const vals = { '500+':500, '24/7':24, '98%':98 };
+    const formats = { '500+':v=>Math.round(v)+'+', '24/7':v=>Math.round(v)+'/7', '98%':v=>Math.round(v)+'%' };
+    const once = new IntersectionObserver(entries=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          kpiEls.forEach(el=>{
+            const key = el.getAttribute('data-count');
+            const end = vals[key] || 100;
+            const fmt = formats[key] || (v=>Math.round(v));
+            let cur = 0; const dur = 900; const start = performance.now();
+            const step = (t)=>{const p=Math.min(1,(t-start)/dur);cur = end*p;el.textContent = fmt(cur); if(p<1) requestAnimationFrame(step);};
+            requestAnimationFrame(step);
+          });
+          once.disconnect();
+        }
+      });
+    });
+    once.observe(document.querySelector('.kpis'));
+
+    // ======= Fleet filter =======
+    document.getElementById('filterAll').addEventListener('click',()=>{
+      document.querySelectorAll('#fleetGrid .car').forEach(c=>c.style.display='');
+    });
+    document.querySelectorAll('[data-filter]').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const t = btn.getAttribute('data-filter');
+        document.querySelectorAll('#fleetGrid .car').forEach(c=>{
+          c.style.display = c.getAttribute('data-type')===t ? '' : 'none';
+        });
+      });
+    });
+
+    // ======= Gallery filter =======
+    document.querySelectorAll('.gallery-controls [data-gal]').forEach(b=>{
+      b.addEventListener('click',()=>{
+        const g=b.getAttribute('data-gal');
+        document.querySelectorAll('#galleryGrid .shot').forEach(s=>{
+          s.style.display = (g==='all'|| s.getAttribute('data-g')===g) ? '' : 'none';
+        });
+      });
+    });
+
+    // ======= Review stars input =======
+    const formStars = document.getElementById('formStars');
+    const ratingInput = document.getElementById('rating');
+    formStars.querySelectorAll('.star').forEach(st=>{
+      st.addEventListener('mouseenter',()=>{
+        const n = +st.dataset.s; highlight(n);
+      });
+      st.addEventListener('click',()=>{
+        ratingInput.value = st.dataset.s; highlight(+ratingInput.value);
+      });
+    });
+    formStars.addEventListener('mouseleave',()=>highlight(+ratingInput.value||0));
+    function highlight(n){
+      formStars.querySelectorAll('.star').forEach((x,i)=>x.classList.toggle('filled', i < n));
+    }
+
+    // ======= Review & Contact forms (demo only) =======
+    document.getElementById('reviewForm').addEventListener('submit',e=>{
+      e.preventDefault();
+      document.getElementById('reviewMsg').textContent = 'Thanks! Your review has been received.';
+      e.target.reset(); ratingInput.value=0; highlight(0);
+    });
+    document.getElementById('contactForm').addEventListener('submit',e=>{
+      e.preventDefault();
+      document.getElementById('contactMsg').textContent = 'Message sent. We\'ll get back to you shortly.';
+      e.target.reset();
+    });
+
+    // ======= FAQ accordion =======
+    document.querySelectorAll('.qa').forEach(qa=>{
+      const btn = qa.querySelector('button');
+      const p = qa.querySelector('p');
+      btn.addEventListener('click',()=>{
+        const open = p.style.display==='block';
+        document.querySelectorAll('.qa p').forEach(x=>x.style.display='none');
+        p.style.display = open ? 'none' : 'block';
+      });
+    });
+
+    // ======= Newsletter =======
+    document.getElementById('subscribeBtn').addEventListener('click',()=>{
+      const v = document.getElementById('newsletter').value.trim();
+      document.getElementById('subMsg').textContent = v? 'Subscribed! Check your inbox.' : 'Please enter a valid email.';
+    });
+
+    // ======= Year =======
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ======= Decorative gallery placeholder images =======
+    const shots = document.querySelectorAll('.shot');
+    const sample = [
+      'https://images.unsplash.com/photo-1563720223185-11003d516935?q=80&w=1600&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1518558401736-9160d04317d0?q=80&w=1600&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1550355291-bbee04a92027?q=80&w=1600&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1600&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1600&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1511919884226-fd3cad34687c?q=80&w=1600&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1619767886558-efdc259cde1a?q=80&w=1600&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1518558401736-9160d04317d0?q=80&w=1600&auto=format&fit=crop'
+    ];
+    shots.forEach((s,i)=> s.style.background = `#0a0f16 url(${sample[i%sample.length]}) center/cover` );
+  </script>
+</body>
+</html>
